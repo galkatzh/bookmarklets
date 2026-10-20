@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gmail inline image test</title>
+<meta name="description" content="Checks whether Gmail keeps images made in the browser when it sends a draft. Not listed on the index.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<main>
+<p class="back"><a href="./gmail-latex-bookmarklet.html">← Gmail LaTeX</a></p>
+<h1>Gmail inline image test</h1>
+<p class="lead">Checks whether Gmail keeps images made in the browser when it sends a draft. If it does, the Gmail LaTeX bookmarklet can render formulas locally instead of sending them to CodeCogs.</p>
+<div class="install-box">
+  <a class="bookmarklet" href="javascript:(async%20()%20%3D%3E%20%7B%0A%20%20'use%20strict'%3B%0A%0A%20%20if%20(location.hostname%20!%3D%3D%20'mail.google.com')%20%7B%0A%20%20%20%20alert('This%20bookmarklet%20only%20works%20on%20mail.google.com.')%3B%0A%20%20%20%20return%3B%0A%20%20%7D%0A%0A%20%20const%20selection%20%3D%20window.getSelection()%3B%0A%20%20const%20node%20%3D%20selection%20%26%26%20selection.rangeCount%20%3F%20selection.getRangeAt(0).commonAncestorContainer%20%3A%20document.activeElement%3B%0A%20%20const%20element%20%3D%20node%20%26%26%20(node.nodeType%20%3D%3D%3D%20Node.ELEMENT_NODE%20%3F%20node%20%3A%20node.parentElement)%3B%0A%20%20const%20composeArea%20%3D%20element%20%26%26%20element.closest('%5Bcontenteditable%3D%22true%22%5D')%3B%0A%20%20if%20(!composeArea%20%7C%7C%20!composeArea.isContentEditable)%20%7B%0A%20%20%20%20alert('Click%20inside%20a%20Gmail%20message%20body%2C%20then%20run%20the%20bookmarklet%20again.')%3B%0A%20%20%20%20return%3B%0A%20%20%7D%0A%0A%20%20%2F%2F%20Draw%20at%20twice%20the%20displayed%20size%20so%20the%20image%20stays%20sharp%20on%20high-density%20screens.%0A%20%20const%20WIDTH%20%3D%20160%3B%0A%20%20const%20HEIGHT%20%3D%2040%3B%0A%0A%20%20function%20canvasPng()%20%7B%0A%20%20%20%20const%20canvas%20%3D%20document.createElement('canvas')%3B%0A%20%20%20%20canvas.width%20%3D%20WIDTH%20*%202%3B%0A%20%20%20%20canvas.height%20%3D%20HEIGHT%20*%202%3B%0A%20%20%20%20const%20context%20%3D%20canvas.getContext('2d')%3B%0A%20%20%20%20context.scale(2%2C%202)%3B%0A%20%20%20%20context.fillStyle%20%3D%20'white'%3B%0A%20%20%20%20context.fillRect(0%2C%200%2C%20WIDTH%2C%20HEIGHT)%3B%0A%20%20%20%20context.fillStyle%20%3D%20'%231a73e8'%3B%0A%20%20%20%20context.font%20%3D%20'italic%2022px%20serif'%3B%0A%20%20%20%20context.fillText('x%C2%B2%20%2B%20y%C2%B2%20%3D%20z%C2%B2'%2C%2010%2C%2028)%3B%0A%20%20%20%20return%20canvas%3B%0A%20%20%7D%0A%0A%20%20async%20function%20svgPng()%20%7B%0A%20%20%20%20const%20svg%20%3D%20%60%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22%24%7BWIDTH%7D%22%20height%3D%22%24%7BHEIGHT%7D%22%20viewBox%3D%220%200%20%24%7BWIDTH%7D%20%24%7BHEIGHT%7D%22%3E%60%0A%20%20%20%20%20%20%2B%20'%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22white%22%2F%3E'%0A%20%20%20%20%20%20%2B%20'%3Cpath%20d%3D%22M12%208%20L32%208%20L22%2020%20L32%2032%20L12%2032%22%20fill%3D%22none%22%20stroke%3D%22%23188038%22%20stroke-width%3D%222.5%22%2F%3E'%0A%20%20%20%20%20%20%2B%20'%3Cline%20x1%3D%2244%22%20y1%3D%2220%22%20x2%3D%2274%22%20y2%3D%2220%22%20stroke%3D%22%23188038%22%20stroke-width%3D%222%22%2F%3E'%0A%20%20%20%20%20%20%2B%20'%3Ccircle%20cx%3D%2259%22%20cy%3D%2211%22%20r%3D%224%22%20fill%3D%22%23188038%22%2F%3E%3Ccircle%20cx%3D%2259%22%20cy%3D%2229%22%20r%3D%224%22%20fill%3D%22%23188038%22%2F%3E'%0A%20%20%20%20%20%20%2B%20'%3Ctext%20x%3D%2286%22%20y%3D%2227%22%20font-family%3D%22serif%22%20font-size%3D%2220%22%20fill%3D%22%23188038%22%3ESVG%3C%2Ftext%3E%3C%2Fsvg%3E'%3B%0A%20%20%20%20const%20image%20%3D%20new%20Image()%3B%0A%20%20%20%20image.src%20%3D%20'data%3Aimage%2Fsvg%2Bxml%3Bcharset%3Dutf-8%2C'%20%2B%20encodeURIComponent(svg)%3B%0A%20%20%20%20await%20image.decode()%3B%0A%20%20%20%20const%20canvas%20%3D%20document.createElement('canvas')%3B%0A%20%20%20%20canvas.width%20%3D%20WIDTH%20*%202%3B%0A%20%20%20%20canvas.height%20%3D%20HEIGHT%20*%202%3B%0A%20%20%20%20canvas.getContext('2d').drawImage(image%2C%200%2C%200%2C%20canvas.width%2C%20canvas.height)%3B%0A%20%20%20%20return%20canvas.toDataURL('image%2Fpng')%3B%0A%20%20%7D%0A%0A%20%20const%20sources%20%3D%20%7B%7D%3B%0A%20%20const%20errors%20%3D%20%7B%7D%3B%0A%20%20try%20%7B%20sources.A%20%3D%20canvasPng().toDataURL('image%2Fpng')%3B%20%7D%20catch%20(error)%20%7B%20errors.A%20%3D%20error%3B%20%7D%0A%20%20try%20%7B%20sources.B%20%3D%20await%20svgPng()%3B%20%7D%20catch%20(error)%20%7B%20errors.B%20%3D%20error%3B%20%7D%0A%20%20try%20%7B%0A%20%20%20%20const%20blob%20%3D%20await%20new%20Promise((resolve%2C%20reject)%20%3D%3E%20%7B%0A%20%20%20%20%20%20canvasPng().toBlob(result%20%3D%3E%20(result%20%3F%20resolve(result)%20%3A%20reject(new%20Error('toBlob%20returned%20nothing')))%2C%20'image%2Fpng')%3B%0A%20%20%20%20%7D)%3B%0A%20%20%20%20sources.C%20%3D%20URL.createObjectURL(blob)%3B%0A%20%20%7D%20catch%20(error)%20%7B%20errors.C%20%3D%20error%3B%20%7D%0A%20%20sources.D%20%3D%20'https%3A%2F%2Flatex.codecogs.com%2Fpng.image%3F'%20%2B%20encodeURIComponent('x%5E2')%3B%0A%0A%20%20const%20block%20%3D%20document.createElement('div')%3B%0A%20%20const%20images%20%3D%20%7B%7D%3B%0A%20%20for%20(const%20label%20of%20%5B'A'%2C%20'B'%2C%20'C'%2C%20'D'%5D)%20%7B%0A%20%20%20%20const%20line%20%3D%20document.createElement('div')%3B%0A%20%20%20%20line.append(%60%24%7Blabel%7D%3A%20%60)%3B%0A%20%20%20%20if%20(sources%5Blabel%5D)%20%7B%0A%20%20%20%20%20%20const%20image%20%3D%20document.createElement('img')%3B%0A%20%20%20%20%20%20image.src%20%3D%20sources%5Blabel%5D%3B%0A%20%20%20%20%20%20image.alt%20%3D%20%60Test%20image%20%24%7Blabel%7D%60%3B%0A%20%20%20%20%20%20if%20(label%20!%3D%3D%20'D')%20%7B%0A%20%20%20%20%20%20%20%20image.width%20%3D%20WIDTH%3B%0A%20%20%20%20%20%20%20%20image.height%20%3D%20HEIGHT%3B%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20image.style.verticalAlign%20%3D%20'middle'%3B%0A%20%20%20%20%20%20images%5Blabel%5D%20%3D%20image%3B%0A%20%20%20%20%20%20line.append(image)%3B%0A%20%20%20%20%7D%20else%20%7B%0A%20%20%20%20%20%20line.append(%60(could%20not%20create%3A%20%24%7Berrors%5Blabel%5D%7D)%60)%3B%0A%20%20%20%20%7D%0A%20%20%20%20block.append(line)%3B%0A%20%20%7D%0A%0A%20%20%2F%2F%20Insert%20at%20the%20cursor%20if%20it's%20in%20the%20draft%2C%20otherwise%20at%20the%20end%20of%20the%20draft.%0A%20%20const%20range%20%3D%20selection%20%26%26%20selection.rangeCount%20%26%26%20composeArea.contains(selection.getRangeAt(0).commonAncestorContainer)%0A%20%20%20%20%3F%20selection.getRangeAt(0)%0A%20%20%20%20%3A%20(()%20%3D%3E%20%7B%20const%20end%20%3D%20document.createRange()%3B%20end.selectNodeContents(composeArea)%3B%20end.collapse(false)%3B%20return%20end%3B%20%7D)()%3B%0A%20%20range.deleteContents()%3B%0A%20%20range.insertNode(block)%3B%0A%20%20composeArea.focus()%3B%0A%20%20try%20%7B%0A%20%20%20%20composeArea.dispatchEvent(new%20InputEvent('input'%2C%20%7B%20bubbles%3A%20true%2C%20inputType%3A%20'insertHTML'%20%7D))%3B%0A%20%20%7D%20catch%20(_)%20%7B%0A%20%20%20%20composeArea.dispatchEvent(new%20Event('input'%2C%20%7B%20bubbles%3A%20true%20%7D))%3B%0A%20%20%7D%0A%0A%20%20%2F%2F%20Give%20Gmail%20time%20to%20rewrite%20or%20upload%20the%20images%2C%20then%20report%20what%20each%20one%20looks%20like%20now.%0A%20%20setTimeout(()%20%3D%3E%20%7B%0A%20%20%20%20const%20report%20%3D%20%5B'A'%2C%20'B'%2C%20'C'%2C%20'D'%5D.map(label%20%3D%3E%20%7B%0A%20%20%20%20%20%20if%20(errors%5Blabel%5D)%20return%20%60%24%7Blabel%7D%3A%20could%20not%20create%20(%24%7Berrors%5Blabel%5D%7D)%60%3B%0A%20%20%20%20%20%20const%20image%20%3D%20images%5Blabel%5D%3B%0A%20%20%20%20%20%20if%20(!image.isConnected)%20return%20%60%24%7Blabel%7D%3A%20removed%20from%20the%20draft%60%3B%0A%20%20%20%20%20%20const%20src%20%3D%20image.getAttribute('src')%20%7C%7C%20''%3B%0A%20%20%20%20%20%20const%20scheme%20%3D%20src.slice(0%2C%20src.indexOf('%3A')%20%2B%201)%20%7C%7C%20'(no%20src)'%3B%0A%20%20%20%20%20%20const%20changed%20%3D%20src%20%3D%3D%3D%20sources%5Blabel%5D%20%3F%20'unchanged'%20%3A%20%60changed%20to%20%24%7Bsrc.slice(0%2C%2060)%7D%60%3B%0A%20%20%20%20%20%20const%20loaded%20%3D%20image.complete%20%26%26%20image.naturalWidth%20%3E%200%20%3F%20'loaded'%20%3A%20'not%20loaded'%3B%0A%20%20%20%20%20%20return%20%60%24%7Blabel%7D%3A%20%24%7Bloaded%7D%2C%20%24%7Bscheme%7D%20%24%7Bchanged%7D%60%3B%0A%20%20%20%20%7D)%3B%0A%20%20%20%20console.log('Gmail%20image%20test%5Cn'%20%2B%20report.join('%5Cn'))%3B%0A%20%20%20%20alert('Gmail%20image%20test%2C%20after%204%20seconds%3A%5Cn%5Cn'%20%2B%20report.join('%5Cn')%0A%20%20%20%20%20%20%2B%20'%5Cn%5CnNow%20send%20the%20draft%20to%20yourself%20and%20to%20an%20address%20outside%20Gmail%2C%20and%20check%20which%20images%20arrive.')%3B%0A%20%20%7D%2C%204000)%3B%0A%7D)()%3B">Gmail image test</a>
+  <p class="hint">Drag this button to your bookmarks bar.</p>
+</div>
+<ol>
+  <li>Open a new Gmail draft, click in the message body, and click the bookmark.</li>
+  <li>It inserts four test images, labeled A to D, and a few seconds later reports whether each one loaded and whether Gmail changed its address.</li>
+  <li>Send the draft to yourself and to an address outside Gmail, such as Outlook.com.</li>
+  <li>Open both copies and note which images appear. In Gmail, use <i>Show original</i> (⋮ menu) to see whether an image became an attachment (<code>cid:</code>) or still points to <code>data:</code> or <code>blob:</code>.</li>
+</ol>
+<table>
+  <tr><th>Image</th><th>How it's made</th></tr>
+  <tr><td>A</td><td>PNG drawn on a canvas, inserted as a <code>data:</code> URL</td></tr>
+  <tr><td>B</td><td>SVG drawn onto a canvas and saved as a PNG <code>data:</code> URL, the way MathJax output would be</td></tr>
+  <tr><td>C</td><td>The same PNG as A, inserted as a <code>blob:</code> URL</td></tr>
+  <tr><td>D</td><td>A CodeCogs image, for comparison</td></tr>
+</table>
+<p>If A or B reaches both recipients, local rendering works. If only D does, Gmail strips images made in the browser.</p>
+<p class="note">Only image D sends anything outside the browser: the formula <code>x^2</code> goes to latex.codecogs.com.</p>
+</main>
+<script src="installer.js"></script>
+<!-- Readable source of the bookmarklet. After editing it, run: python3 tools/build-bookmarklets.py -->
+<script id="bookmarklet-source" type="text/plain">
+(async () => {
+  'use strict';
+
+  if (location.hostname !== 'mail.google.com') {
+    alert('This bookmarklet only works on mail.google.com.');
+    return;
+  }
+
+  const selection = window.getSelection();
+  const node = selection && selection.rangeCount ? selection.getRangeAt(0).commonAncestorContainer : document.activeElement;
+  const element = node && (node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement);
+  const composeArea = element && element.closest('[contenteditable="true"]');
+  if (!composeArea || !composeArea.isContentEditable) {
+    alert('Click inside a Gmail message body, then run the bookmarklet again.');
+    return;
+  }
+
+  // Draw at twice the displayed size so the image stays sharp on high-density screens.
+  const WIDTH = 160;
+  const HEIGHT = 40;
+
+  function canvasPng() {
+    const canvas = document.createElement('canvas');
+    canvas.width = WIDTH * 2;
+    canvas.height = HEIGHT * 2;
+    const context = canvas.getContext('2d');
+    context.scale(2, 2);
+    context.fillStyle = 'white';
+    context.fillRect(0, 0, WIDTH, HEIGHT);
+    context.fillStyle = '#1a73e8';
+    context.font = 'italic 22px serif';
+    context.fillText('x² + y² = z²', 10, 28);
+    return canvas;
+  }
+
+  async function svgPng() {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">`
+      + '<rect width="100%" height="100%" fill="white"/>'
+      + '<path d="M12 8 L32 8 L22 20 L32 32 L12 32" fill="none" stroke="#188038" stroke-width="2.5"/>'
+      + '<line x1="44" y1="20" x2="74" y2="20" stroke="#188038" stroke-width="2"/>'
+      + '<circle cx="59" cy="11" r="4" fill="#188038"/><circle cx="59" cy="29" r="4" fill="#188038"/>'
+      + '<text x="86" y="27" font-family="serif" font-size="20" fill="#188038">SVG</text></svg>';
+    const image = new Image();
+    image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = WIDTH * 2;
+    canvas.height = HEIGHT * 2;
+    canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL('image/png');
+  }
+
+  const sources = {};
+  const errors = {};
+  try { sources.A = canvasPng().toDataURL('image/png'); } catch (error) { errors.A = error; }
+  try { sources.B = await svgPng(); } catch (error) { errors.B = error; }
+  try {
+    const blob = await new Promise((resolve, reject) => {
+      canvasPng().toBlob(result => (result ? resolve(result) : reject(new Error('toBlob returned nothing'))), 'image/png');
+    });
+    sources.C = URL.createObjectURL(blob);
+  } catch (error) { errors.C = error; }
+  sources.D = 'https://latex.codecogs.com/png.image?' + encodeURIComponent('x^2');
+
+  const block = document.createElement('div');
+  const images = {};
+  for (const label of ['A', 'B', 'C', 'D']) {
+    const line = document.createElement('div');
+    line.append(`${label}: `);
+    if (sources[label]) {
+      const image = document.createElement('img');
+      image.src = sources[label];
+      image.alt = `Test image ${label}`;
+      if (label !== 'D') {
+        image.width = WIDTH;
+        image.height = HEIGHT;
+      }
+      image.style.verticalAlign = 'middle';
+      images[label] = image;
+      line.append(image);
+    } else {
+      line.append(`(could not create: ${errors[label]})`);
+    }
+    block.append(line);
+  }
+
+  // Insert at the cursor if it's in the draft, otherwise at the end of the draft.
+  const range = selection && selection.rangeCount && composeArea.contains(selection.getRangeAt(0).commonAncestorContainer)
+    ? selection.getRangeAt(0)
+    : (() => { const end = document.createRange(); end.selectNodeContents(composeArea); end.collapse(false); return end; })();
+  range.deleteContents();
+  range.insertNode(block);
+  composeArea.focus();
+  try {
+    composeArea.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertHTML' }));
+  } catch (_) {
+    composeArea.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  // Give Gmail time to rewrite or upload the images, then report what each one looks like now.
+  setTimeout(() => {
+    const report = ['A', 'B', 'C', 'D'].map(label => {
+      if (errors[label]) return `${label}: could not create (${errors[label]})`;
+      const image = images[label];
+      if (!image.isConnected) return `${label}: removed from the draft`;
+      const src = image.getAttribute('src') || '';
+      const scheme = src.slice(0, src.indexOf(':') + 1) || '(no src)';
+      const changed = src === sources[label] ? 'unchanged' : `changed to ${src.slice(0, 60)}`;
+      const loaded = image.complete && image.naturalWidth > 0 ? 'loaded' : 'not loaded';
+      return `${label}: ${loaded}, ${scheme} ${changed}`;
+    });
+    console.log('Gmail image test\n' + report.join('\n'));
+    alert('Gmail image test, after 4 seconds:\n\n' + report.join('\n')
+      + '\n\nNow send the draft to yourself and to an address outside Gmail, and check which images arrive.');
+  }, 4000);
+})();
+</script>
+</html>
