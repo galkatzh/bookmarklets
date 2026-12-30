@@ -10,10 +10,18 @@ them on its own, so adding a bookmarklet never means editing the index.
 
 | Bookmarklet | Installer | What it does |
 | --- | --- | --- |
-| ChatGPT Tree Explorer | `chatgpt-tree-explorer.html` | Shows every branch of a ChatGPT conversation in a side panel and exports it. |
+| ChatGPT Tree Explorer | `chatgpt-tree-explorer.html` | Shows every branch of a ChatGPT conversation in a side panel, jumps to any message in it, and exports it. |
 | Gmail LaTeX | `gmail-latex-bookmarklet.html` | Turns LaTeX in a Gmail draft into equation images. |
 | Summarize links and videos | `pick-link-summary-bookmarklet.html` | Summarizes a clicked link, or a YouTube video from its transcript. |
 | SymboLENS | `symbolens.html` | On an arXiv HTML paper, shows where a hovered symbol is defined and previews linked theorems, equations and citations. |
+
+### ChatGPT Tree Explorer
+
+Clicking a message in the tree sets `?messageId=<id>` on the ChatGPT address and sends `popstate`, so
+ChatGPT's own router opens that branch and scrolls to the message without a reload. This is the link
+its history search uses. It replaced clicking the "Previous/Next response" buttons, which no longer
+cover edited prompts. If ChatGPT doesn't react, the panel offers a link that reloads the page there.
+Opening a branch this way changes only the page: ChatGPT goes back to the latest branch on reload.
 
 ### SymboLENS
 
@@ -98,7 +106,8 @@ An installer can keep its bookmarklet's readable code in a block that doesn't ru
 ```
 
 After editing it, run `python3 tools/build-bookmarklets.py` from the repo root. It encodes the code
-and writes it into the drag button's `href`. The summarizer keeps its source this way.
+and writes it into the drag button's `href`. The ChatGPT Tree Explorer and the summarizer keep their
+source this way.
 
 ## Bookmarks file
 
